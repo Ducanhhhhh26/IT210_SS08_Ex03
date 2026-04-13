@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách món</title>
+</head>
+<body>
+<h1>Danh sách món</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Ảnh</th>
+    </tr>
+    <tr th:each="f : ${foods}">
+        <td th:text="${f.id}"></td>
+        <td th:text="${f.name}"></td>
+        <td th:text="${f.category}"></td>
+        <td th:text="${f.price}"></td>
+        <td th:text="${f.imagePath}"></td>
+    </tr>
+</table>
+<p><a th:href="@{/foods/new}">Thêm món</a></p>
+</body>
+</html>

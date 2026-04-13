@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm thành công</title>
+</head>
+<body>
+<h1>Thêm món thành công</h1>
+<div th:if="${success}" style="color:green">[[${success}]]</div>
+<p>Thông tin món vừa thêm:</p>
+<div th:if="${food}">
+    <p>ID: <span th:text="${food.id}"></span></p>
+    <p>Tên: <span th:text="${food.name}"></span></p>
+    <p>Danh mục: <span th:text="${food.category}"></span></p>
+    <p>Giá: <span th:text="${food.price}"></span></p>
+    <!-- Hiển thị ảnh trực tiếp -->
+    <div th:if="${food.imagePath}">
+        <p>Ảnh:</p>
+        <img th:src="@{${food.imagePath}}" alt="Ảnh món" style="max-width:300px; max-height:300px; display:block;" />
+        <p>Link ảnh: <a th:href="@{${food.imagePath}}" th:text="${food.imagePath}"></a></p>
+    </div>
+</div>
+<p>Tổng số món: <span th:text="${count}"></span></p>
+<p><a th:href="@{/foods/new}">Thêm món khác</a> | <a th:href="@{/foods}">Danh sách</a></p>
+</body>
+</html>
